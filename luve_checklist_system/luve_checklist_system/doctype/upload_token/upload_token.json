@@ -1,0 +1,116 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-02-09 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_general",
+  "naming_series",
+  "token",
+  "client_access_link",
+  "requirement_type",
+  "process_requirement",
+  "extra_requirement",
+  "expires_at",
+  "used_at",
+  "stored_file",
+  "created_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_general",
+   "fieldtype": "Section Break",
+   "label": "Token de subida"
+  },
+  {
+   "default": "UT-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Serie",
+   "options": "UT-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "token",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Token",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "client_access_link",
+   "fieldtype": "Link",
+   "label": "Enlace con el que se autorizó",
+   "options": "Client Access Link"
+  },
+  {
+   "fieldname": "requirement_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Tipo de requerimiento",
+   "options": "process_requirement\nextra_requirement",
+   "reqd": 1
+  },
+  {
+   "fieldname": "process_requirement",
+   "fieldtype": "Link",
+   "label": "Requerimiento ordinario",
+   "options": "Process Requirement"
+  },
+  {
+   "fieldname": "extra_requirement",
+   "fieldtype": "Link",
+   "label": "Requerimiento extra",
+   "options": "Extra Requirement"
+  },
+  {
+   "fieldname": "expires_at",
+   "fieldtype": "Datetime",
+   "label": "Expiración"
+  },
+  {
+   "fieldname": "used_at",
+   "fieldtype": "Datetime",
+   "label": "Cuando se marcó la subida como recibida",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stored_file",
+   "fieldtype": "Link",
+   "label": "Archivo creado al procesar webhook",
+   "options": "Stored File"
+  },
+  {
+   "fieldname": "created_at",
+   "fieldtype": "Datetime",
+   "label": "Creación"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "module": "Luve Checklist System",
+ "name": "Upload Token",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "token"
+}

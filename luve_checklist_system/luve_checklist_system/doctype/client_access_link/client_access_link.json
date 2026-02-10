@@ -1,0 +1,139 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-02-09 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_general",
+  "naming_series",
+  "token",
+  "process_instance",
+  "created_at",
+  "expires_at",
+  "max_logins",
+  "used_count",
+  "last_used_at",
+  "allowed_actions",
+  "ip_restrictions",
+  "user_agent_restrictions",
+  "is_active",
+  "note",
+  "created_by"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_general",
+   "fieldtype": "Section Break",
+   "label": "Enlace de acceso"
+  },
+  {
+   "default": "CAL-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Serie",
+   "options": "CAL-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "token",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Token",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "process_instance",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Asignación / proceso",
+   "options": "Process Instance",
+   "reqd": 1
+  },
+  {
+   "fieldname": "created_at",
+   "fieldtype": "Datetime",
+   "label": "Creación"
+  },
+  {
+   "fieldname": "expires_at",
+   "fieldtype": "Datetime",
+   "label": "Expiración"
+  },
+  {
+   "fieldname": "max_logins",
+   "fieldtype": "Int",
+   "label": "Límite de usos"
+  },
+  {
+   "fieldname": "used_count",
+   "fieldtype": "Int",
+   "label": "Veces usado",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_used_at",
+   "fieldtype": "Datetime",
+   "label": "Último uso",
+   "read_only": 1
+  },
+  {
+   "fieldname": "allowed_actions",
+   "fieldtype": "Small Text",
+   "label": "Acciones permitidas (submit, view, upload, partial_submit)"
+  },
+  {
+   "fieldname": "ip_restrictions",
+   "fieldtype": "Text",
+   "label": "Restricciones por IP (JSON)"
+  },
+  {
+   "fieldname": "user_agent_restrictions",
+   "fieldtype": "Text",
+   "label": "Restricciones por User-Agent (JSON)"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Token activo",
+   "default": "1"
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Small Text",
+   "label": "Motivo / uso"
+  },
+  {
+   "fieldname": "created_by",
+   "fieldtype": "Link",
+   "label": "Usuario que generó el enlace",
+   "options": "User"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "module": "Luve Checklist System",
+ "name": "Client Access Link",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "process_instance"
+}

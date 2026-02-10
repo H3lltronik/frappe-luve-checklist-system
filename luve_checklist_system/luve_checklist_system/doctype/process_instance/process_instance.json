@@ -1,0 +1,159 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-02-09 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_general",
+  "naming_series",
+  "title",
+  "process_template",
+  "client",
+  "workflow_state",
+  "assigned_to",
+  "created_at",
+  "closed_at",
+  "reception_due_date",
+  "reception_expiration_behavior",
+  "max_login_attempts_access_link",
+  "notes",
+  "section_requirements",
+  "requirements",
+  "section_extra",
+  "extra_requirements"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_general",
+   "fieldtype": "Section Break",
+   "label": "Proceso"
+  },
+  {
+   "default": "PI-.YYYY.-.MM.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Serie",
+   "options": "PI-.YYYY.-.MM.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "T\u00edtulo",
+   "reqd": 1
+  },
+  {
+   "fieldname": "process_template",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Plantilla",
+   "options": "Process Template",
+   "reqd": 1
+  },
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Cliente",
+   "options": "Checklist Client",
+   "reqd": 1
+  },
+  {
+   "fieldname": "workflow_state",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Estado del proceso"
+  },
+  {
+   "fieldname": "assigned_to",
+   "fieldtype": "Link",
+   "label": "Responsable",
+   "options": "User"
+  },
+  {
+   "fieldname": "created_at",
+   "fieldtype": "Datetime",
+   "label": "Creaci\u00f3n"
+  },
+  {
+   "fieldname": "closed_at",
+   "fieldtype": "Datetime",
+   "label": "Cierre / completado"
+  },
+  {
+   "fieldname": "reception_due_date",
+   "fieldtype": "Date",
+   "label": "Fecha l\u00edmite recepci\u00f3n documentos"
+  },
+  {
+   "fieldname": "reception_expiration_behavior",
+   "fieldtype": "Select",
+   "label": "Comportamiento al pasar fecha l\u00edmite",
+   "options": "lock\nallow_but_flag\nextendable"
+  },
+  {
+   "fieldname": "max_login_attempts_access_link",
+   "fieldtype": "Int",
+   "label": "L\u00edmite usos enlace de acceso"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text",
+   "label": "Notas generales"
+  },
+  {
+   "fieldname": "section_requirements",
+   "fieldtype": "Section Break",
+   "label": "Requerimientos ordinarios"
+  },
+  {
+   "fieldname": "requirements",
+   "fieldtype": "Table",
+   "label": "Requerimientos",
+   "options": "Process Requirement",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_extra",
+   "fieldtype": "Section Break",
+   "label": "Requerimientos extra"
+  },
+  {
+   "fieldname": "extra_requirements",
+   "fieldtype": "Table",
+   "label": "Requerimientos extra",
+   "options": "Extra Requirement"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-02-09 17:31:07.160593",
+ "modified_by": "Administrator",
+ "module": "Luve Checklist System",
+ "name": "Process Instance",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title"
+}

@@ -1,0 +1,105 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:title",
+ "creation": "2026-02-09 00:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "idx",
+  "title",
+  "document_type",
+  "description",
+  "required",
+  "conditional_expression",
+  "default_expiry_days",
+  "visibility_group",
+  "default_max_files",
+  "default_max_file_size_mb",
+  "default_allowed_mimetypes",
+  "example_file_requirements"
+ ],
+ "fields": [
+  {
+   "fieldname": "idx",
+   "fieldtype": "Int",
+   "label": "Orden",
+   "read_only": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nombre corto del requerimiento",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "document_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Tipo documental recomendado",
+   "options": "Document Type"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text",
+   "label": "Instrucciones para el cliente"
+  },
+  {
+   "default": "1",
+   "fieldname": "required",
+   "fieldtype": "Check",
+   "label": "Obligatorio por defecto"
+  },
+  {
+   "fieldname": "conditional_expression",
+   "fieldtype": "Small Text",
+   "label": "Expresi\u00f3n condicional"
+  },
+  {
+   "fieldname": "default_expiry_days",
+   "fieldtype": "Int",
+   "label": "Override vigencia (d\u00edas)"
+  },
+  {
+   "fieldname": "visibility_group",
+   "fieldtype": "Data",
+   "label": "Agrupador para UI"
+  },
+  {
+   "fieldname": "default_max_files",
+   "fieldtype": "Int",
+   "label": "M\u00e1ximo archivos por defecto"
+  },
+  {
+   "fieldname": "default_max_file_size_mb",
+   "fieldtype": "Float",
+   "label": "Tama\u00f1o m\u00e1ximo por archivo (MB)"
+  },
+  {
+   "fieldname": "default_allowed_mimetypes",
+   "fieldtype": "Small Text",
+   "label": "MIME types permitidos"
+  },
+  {
+   "fieldname": "example_file_requirements",
+   "fieldtype": "Text",
+   "label": "Ejemplos (foto frontal, posterior...)"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-02-09 17:02:55.844228",
+ "modified_by": "Administrator",
+ "module": "Luve Checklist System",
+ "name": "Process Template Requirement",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

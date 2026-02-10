@@ -1,0 +1,91 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-02-09 00:54:09.830179",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "informacion_general_section",
+  "type_name",
+  "description",
+  "validity_days",
+  "allow_reuse",
+  "sensitive",
+  "default_required",
+  "example_notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "informacion_general_section",
+   "fieldtype": "Section Break",
+   "label": "Informaci\u00f3n general"
+  },
+  {
+   "fieldname": "type_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nombre / etiqueta",
+   "reqd": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Descripci\u00f3n y ejemplos aceptables"
+  },
+  {
+   "fieldname": "validity_days",
+   "fieldtype": "Int",
+   "label": "D\u00edas de validez por defecto"
+  },
+  {
+   "default": "0",
+   "fieldname": "allow_reuse",
+   "fieldtype": "Check",
+   "label": "Permitir reutilizaci\u00f3n en procesos futuros"
+  },
+  {
+   "default": "0",
+   "fieldname": "sensitive",
+   "fieldtype": "Check",
+   "label": "Documentos sensibles; puede restringir reuso"
+  },
+  {
+   "default": "0",
+   "fieldname": "default_required",
+   "fieldtype": "Check",
+   "label": "Requerido por defecto en plantillas"
+  },
+  {
+   "fieldname": "example_notes",
+   "fieldtype": "Small Text",
+   "label": "Notas/ejemplos para el cliente"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-02-09 15:13:18.697085",
+ "modified_by": "Administrator",
+ "module": "Luve Checklist System",
+ "name": "Document Type",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "type_name"
+}

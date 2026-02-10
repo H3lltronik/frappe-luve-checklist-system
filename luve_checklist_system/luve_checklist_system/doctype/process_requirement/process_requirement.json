@@ -1,0 +1,108 @@
+{
+ "actions": [],
+ "creation": "2026-02-09 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "idx",
+  "title",
+  "description",
+  "document_type",
+  "required",
+  "workflow_state",
+  "valid_until",
+  "max_files",
+  "max_file_size_mb",
+  "allowed_mimetypes",
+  "custom_validation_json",
+  "internal_notes",
+  "template_requirement"
+ ],
+ "fields": [
+  {
+   "fieldname": "idx",
+   "fieldtype": "Int",
+   "label": "Orden",
+   "read_only": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Título del requerimiento",
+   "reqd": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text",
+   "label": "Instrucciones para el cliente"
+  },
+  {
+   "fieldname": "document_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Tipo documental",
+   "options": "Document Type"
+  },
+  {
+   "fieldname": "required",
+   "fieldtype": "Check",
+   "label": "Obligatorio",
+   "default": "1"
+  },
+  {
+   "fieldname": "workflow_state",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Estado"
+  },
+  {
+   "fieldname": "valid_until",
+   "fieldtype": "Date",
+   "label": "Válido hasta"
+  },
+  {
+   "fieldname": "max_files",
+   "fieldtype": "Int",
+   "label": "Máximo archivos"
+  },
+  {
+   "fieldname": "max_file_size_mb",
+   "fieldtype": "Float",
+   "label": "Tamaño máximo por archivo (MB)"
+  },
+  {
+   "fieldname": "allowed_mimetypes",
+   "fieldtype": "Small Text",
+   "label": "MIME types permitidos"
+  },
+  {
+   "fieldname": "custom_validation_json",
+   "fieldtype": "JSON",
+   "label": "Validaciones avanzadas (JSON)"
+  },
+  {
+   "fieldname": "internal_notes",
+   "fieldtype": "Text",
+   "label": "Notas internas"
+  },
+  {
+   "fieldname": "template_requirement",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Requerimiento de plantilla (trazabilidad)",
+   "options": "Process Template Requirement"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "module": "Luve Checklist System",
+ "name": "Process Requirement",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

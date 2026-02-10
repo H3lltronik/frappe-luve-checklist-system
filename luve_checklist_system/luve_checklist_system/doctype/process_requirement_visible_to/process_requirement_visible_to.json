@@ -1,0 +1,77 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-02-09 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_main",
+  "naming_series",
+  "process_requirement",
+  "process_instance",
+  "user"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_main",
+   "fieldtype": "Section Break",
+   "label": "Visible para"
+  },
+  {
+   "default": "PRV-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Serie",
+   "options": "PRV-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "process_requirement",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Requerimiento ordinario",
+   "options": "Process Requirement",
+   "reqd": 1
+  },
+  {
+   "fieldname": "process_instance",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Proceso",
+   "options": "Process Instance"
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Usuario",
+   "options": "User",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "module": "Luve Checklist System",
+ "name": "Process Requirement Visible To",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "user"
+}

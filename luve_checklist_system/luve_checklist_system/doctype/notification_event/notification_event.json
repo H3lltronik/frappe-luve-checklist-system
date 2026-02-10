@@ -1,0 +1,113 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-02-09 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_general",
+  "naming_series",
+  "event_type",
+  "channel",
+  "recipient_user",
+  "recipient_client",
+  "message",
+  "payload",
+  "is_sent",
+  "sent_at",
+  "is_read"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_general",
+   "fieldtype": "Section Break",
+   "label": "Notificación"
+  },
+  {
+   "default": "NE-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Serie",
+   "options": "NE-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "event_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Tipo de evento",
+   "options": "new_requirement\ndocument_rejected\ndocument_approved\nprocess_completed\ndocument_expiring",
+   "reqd": 1
+  },
+  {
+   "fieldname": "channel",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Canal",
+   "options": "email\nin_app\npush",
+   "reqd": 1
+  },
+  {
+   "fieldname": "recipient_user",
+   "fieldtype": "Link",
+   "label": "Destinatario (usuario)",
+   "options": "User"
+  },
+  {
+   "fieldname": "recipient_client",
+   "fieldtype": "Link",
+   "label": "Destinatario (cliente)",
+   "options": "Checklist Client"
+  },
+  {
+   "fieldname": "message",
+   "fieldtype": "Text",
+   "label": "Texto renderizable"
+  },
+  {
+   "fieldname": "payload",
+   "fieldtype": "JSON",
+   "label": "Payload estructurado"
+  },
+  {
+   "fieldname": "is_sent",
+   "fieldtype": "Check",
+   "label": "Despachada"
+  },
+  {
+   "fieldname": "sent_at",
+   "fieldtype": "Datetime",
+   "label": "Fecha de envío"
+  },
+  {
+   "fieldname": "is_read",
+   "fieldtype": "Check",
+   "label": "Leída"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "module": "Luve Checklist System",
+ "name": "Notification Event",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "event_type"
+}

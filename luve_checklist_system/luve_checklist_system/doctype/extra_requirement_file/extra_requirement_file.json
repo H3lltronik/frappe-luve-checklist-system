@@ -1,0 +1,127 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-02-09 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_main",
+  "naming_series",
+  "extra_requirement",
+  "process_instance",
+  "idx",
+  "stored_file",
+  "workflow_state",
+  "review_comment",
+  "reviewed_by",
+  "reviewed_at",
+  "is_validated",
+  "validation_message",
+  "reused_from_customer_document"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_main",
+   "fieldtype": "Section Break",
+   "label": "Archivo del requerimiento"
+  },
+  {
+   "default": "ERF-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Serie",
+   "options": "ERF-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "extra_requirement",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Requerimiento extra",
+   "options": "Extra Requirement",
+   "reqd": 1
+  },
+  {
+   "fieldname": "process_instance",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Proceso",
+   "options": "Process Instance"
+  },
+  {
+   "fieldname": "idx",
+   "fieldtype": "Int",
+   "label": "Orden"
+  },
+  {
+   "fieldname": "stored_file",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Archivo",
+   "options": "Stored File"
+  },
+  {
+   "fieldname": "workflow_state",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Estado"
+  },
+  {
+   "fieldname": "review_comment",
+   "fieldtype": "Text",
+   "label": "Comentario del revisor"
+  },
+  {
+   "fieldname": "reviewed_by",
+   "fieldtype": "Link",
+   "label": "Revisor",
+   "options": "User"
+  },
+  {
+   "fieldname": "reviewed_at",
+   "fieldtype": "Datetime",
+   "label": "Fecha de revisión"
+  },
+  {
+   "fieldname": "is_validated",
+   "fieldtype": "Check",
+   "label": "Validaciones automáticas OK"
+  },
+  {
+   "fieldname": "validation_message",
+   "fieldtype": "Small Text",
+   "label": "Mensaje de validación automática"
+  },
+  {
+   "fieldname": "reused_from_customer_document",
+   "fieldtype": "Link",
+   "label": "Reuso desde Customer Document",
+   "options": "Customer Document"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "module": "Luve Checklist System",
+ "name": "Extra Requirement File",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "stored_file"
+}

@@ -36,6 +36,15 @@ venv.bak/
 node_modules/
 jspm_packages/
 
+# Frontend builds (Vite)
+/luve_checklist_system/frontend/dist/
+/luve_checklist_system/frontend/dist-ssr/
+
+# Generated assets copied into Frappe app
+/luve_checklist_system/public/frontend/
+/luve_checklist_system/luve_checklist_system/public/frontend/
+/luve_checklist_system/www/checklist.html
+
 # IDEs and editors
 .vscode/
 .vs/

@@ -1,0 +1,97 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-02-09 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_general",
+  "naming_series",
+  "process_name",
+  "description",
+  "default_owner_role",
+  "rules_json",
+  "active",
+  "section_requirements",
+  "requirements"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_general",
+   "fieldtype": "Section Break",
+   "label": "Plantilla"
+  },
+  {
+   "default": "TPL-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Serie",
+   "options": "TPL-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "process_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nombre de la plantilla",
+   "reqd": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Descripción del proceso"
+  },
+  {
+   "fieldname": "default_owner_role",
+   "fieldtype": "Data",
+   "label": "Rol predeterminado para asignación"
+  },
+  {
+   "fieldname": "rules_json",
+   "fieldtype": "JSON",
+   "label": "Reglas condicionales (JSON)"
+  },
+  {
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Plantilla disponible",
+   "default": "1"
+  },
+  {
+   "fieldname": "section_requirements",
+   "fieldtype": "Section Break",
+   "label": "Requerimientos ordinarios"
+  },
+  {
+   "fieldname": "requirements",
+   "fieldtype": "Table",
+   "label": "Requerimientos",
+   "options": "Process Template Requirement"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "module": "Luve Checklist System",
+ "name": "Process Template",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "process_name"
+}

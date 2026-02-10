@@ -1,7 +1,7 @@
 app_name = "luve_checklist_system"
 app_title = "Luve Checklist System"
 app_publisher = "h3lltronik"
-app_description = "Checklist system"
+app_description = "Luve Checklist System"
 app_email = "h3lltronik@hotmail.com"
 app_license = "mit"
 
@@ -250,3 +250,4 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+website_route_rules = [{"from_route": "/checklist/<path:app_path>", "to_route": "checklist"}]

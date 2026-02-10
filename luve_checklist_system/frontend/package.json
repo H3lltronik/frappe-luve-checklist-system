@@ -1,0 +1,26 @@
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "preview": "vite preview",
+    "build": "vue-tsc -b && vite build --base=/assets/luve_checklist_system/frontend/ && npm run copy-html-entry",
+    "copy-html-entry": "mkdir -p ../www && cp ../public/frontend/index.html ../www/checklist.html"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.18",
+    "frappe-ui": "^0.1.262",
+    "tailwindcss": "^4.1.18",
+    "vue": "^3.5.25"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@vitejs/plugin-vue": "^6.0.2",
+    "@vue/tsconfig": "^0.8.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1",
+    "vue-tsc": "^3.1.5"
+  }
+}
