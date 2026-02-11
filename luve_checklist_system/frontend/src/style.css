@@ -1,1 +1,159 @@
 @import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Theme: abstracted from Start, Upload Zone, Partially Finished, Completed
+   All Tailwind utilities (text-primary, bg-card, etc.) use these variables.
+   --------------------------------------------------------------------------- */
+@theme {
+  /* Brand & primary (Start + Upload + Summary screens) */
+  --color-primary: #ff4500;
+  --color-primary-dark: #dd2476;
+  --color-primary-foreground: hsl(0 0% 100%);
+
+  /* Semantic palette (Upload zone / dashboard) */
+  --color-border: hsl(240 5.9% 90%);
+  --color-input: hsl(240 5.9% 90%);
+  --color-ring: hsl(0 72% 51%);
+  --color-background: hsl(240 4.8% 95.9%);
+  --color-foreground: hsl(240 10% 3.9%);
+  --color-secondary: hsl(240 4.8% 95.9%);
+  --color-secondary-foreground: hsl(240 5.9% 10%);
+  --color-muted: hsl(240 4.8% 95.9%);
+  --color-muted-foreground: hsl(240 3.8% 46.1%);
+  --color-accent: hsl(0 72% 51%);
+  --color-accent-foreground: hsl(0 0% 100%);
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(240 10% 3.9%);
+
+  /* Brand red/orange (Partial + Completed screens) */
+  --color-brand-red: #e11d48;
+  --color-brand-orange: #f97316;
+  --color-success: #10b981;
+  --color-background-light: #ffffff;
+
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  /* Border radius (summary screens) */
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Background image: brand gradient (Partial/Completed) */
+  --background-image-brand-gradient: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  #app {
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+  }
+}
+
+/* Route transition (Vue Transition) */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* ----- Start / onboarding (Untitled-1) ----- */
+.gradient-overlay {
+  background: linear-gradient(135deg, rgba(255, 81, 47, 0.9) 0%, rgba(221, 36, 118, 0.95) 100%);
+}
+.action-button {
+  background: linear-gradient(90deg, #ff4b2b 0%, #ff416c 100%);
+  transition: all 0.3s ease;
+}
+.action-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px -5px rgba(255, 75, 43, 0.4);
+}
+.custom-checkbox {
+  @apply appearance-none h-5 w-5 border border-gray-300 rounded-md bg-white focus:ring-2 focus:ring-primary/20 cursor-pointer relative transition-all duration-200 shrink-0;
+}
+.custom-checkbox:checked {
+  @apply bg-primary border-primary;
+}
+.custom-checkbox:checked::after {
+  content: "✓";
+  @apply absolute text-white text-xs font-bold top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2;
+}
+
+/* ----- Upload zone / dashboard (Untitled-2) ----- */
+.main-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(0 72% 90%);
+  border-radius: 10px;
+}
+.data-row:hover {
+  background-color: hsl(0 100% 98.5%);
+}
+.selected-row {
+  background-color: hsl(0 100% 98%);
+  border-left: 2px solid var(--color-primary);
+}
+.btn-gradient {
+  background: linear-gradient(135deg, #ff4d4d 0%, #f97316 100%);
+  transition: all 0.3s ease;
+}
+.btn-gradient:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* ----- Partially finished (Untitled-3) ----- */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+}
+.bg-nature {
+  background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDKp7IB9yZraG_dOEdbUvkq7j_IAUqGNU49o0tmf3r98gH24hSfEyomY9Ga4-5eeJ0SR2WLb6d6_kaMirLEyCzqdHKAujr1DteoTKoIa6Oi_53Z-W_vfyCEX9Ad2lOL-O6mvCWuskXbBbXeUA3NKhY8YwH8eLgjUottBrv9tcwVfRIoNy5qsbzpLv9wyiMvSsqkL-ImRgyIj5UcsgnkDBH8RRwI3BeId5q8G5WH-RgJMgF0v7BynKz9nnHTz28LzYLuVKeZOCj3S1FD);
+  background-size: cover;
+  background-position: center;
+}
+.dashboard-header {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+.bg-brand-gradient {
+  background: var(--background-image-brand-gradient);
+}
+
+/* ----- Completed (Untitled-4) ----- */
+.bg-overlay-dim {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+}

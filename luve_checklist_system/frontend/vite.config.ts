@@ -5,7 +5,7 @@ import path from 'path'
 import frappeuiPlugin from 'frappe-ui/vite'
 import tailwindcss from '@tailwindcss/vite'
 
-const DEV_PORT = 8081
+const DEV_PORT = 8083
 
 
 // https://vite.dev/config/

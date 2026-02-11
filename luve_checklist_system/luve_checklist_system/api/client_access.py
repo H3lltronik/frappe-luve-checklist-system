@@ -2,109 +2,55 @@
 # For license information, please see license.txt
 
 """
-API para Client Access Link: la SPA envía el token y obtiene datos del proceso
-(asignación, cliente, requerimientos unificados) sin login.
+Endpoints para Client Access Link.
+
+La SPA envía el token en el header X-Client-Access-Token y obtiene datos de onboarding
+sin login. Solo controladores whitelisted.
 """
 
 from __future__ import annotations
 
-from typing import Any, TypedDict
-
 import frappe
-from frappe.utils import now_datetime
 
-from luve_checklist_system.luve_checklist_system.mapper import (
-	UnifiedRequirement,
-	get_unified_requirements,
+from luve_checklist_system.luve_checklist_system.constants import (
+	CLIENT_ACCESS_TOKEN_HEADER,
+)
+from luve_checklist_system.luve_checklist_system.read_models import (
+	OnboardingDataResult,
+)
+from luve_checklist_system.luve_checklist_system.services.client_access_token_service import (
+	ClientAccessTokenService,
 )
 
 
-class _ClientInfo(TypedDict):
-	name: str
-	client_name: str
-	email: str | None
-	mobile: str | None
+def _token_from_header() -> str:
+	"""Lee el token del header X-Client-Access-Token."""
+	return (frappe.get_request_header(CLIENT_ACCESS_TOKEN_HEADER) or "").strip()
 
 
-class _ClientAccessPayload(TypedDict):
-	assignment_name: str
-	client: _ClientInfo
-	requirements: list[UnifiedRequirement]
-
-
-def _build_client_info(client_name: str) -> _ClientInfo | None:
-	if not client_name:
-		return None
-	row = frappe.db.get_value(
-		"Checklist Client",
-		client_name,
-		["name", "client_name", "email", "mobile"],
-		as_dict=True,
-	)
-	if not row:
-		return None
-	return {
-		"name": row["name"] or "",
-		"client_name": row["client_name"] or "",
-		"email": row.get("email"),
-		"mobile": row.get("mobile"),
-	}
+# Placeholders de marca para onboarding (por ahora hardcodeados).
+_ONBOARDING_COMPANY_NAME = "Luve"
+_ONBOARDING_LOGO_URL = (
+	"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqP43MIZ-MaFXmyHgfvkke91kmXYTPANma5g&s"
+)
+_ONBOARDING_BANNER_URL = (
+	"https://img.freepik.com/free-photo/contemporary-building-exterior-skyscraper-design-concept_53876-65455.jpg"
+)
 
 
 @frappe.whitelist(allow_guest=True)
-def get_client_access_data(token: str) -> _ClientAccessPayload | dict[str, Any]:
+def get_onboarding_data() -> OnboardingDataResult:
 	"""
-	Obtiene los datos del proceso asociado a un Client Access Link por token.
-	La SPA envía el token (p. ej. en query string) y recibe el nombre de la asignación,
-	el cliente y los requerimientos (ordinarios + extra) en formato unificado.
-
-	Validaciones: link activo, no expirado, y límite de usos no superado.
-	En cada uso exitoso se incrementa used_count y se actualiza last_used_at.
+	Devuelve datos de onboarding: nombre del cliente censurado, nombre de la empresa,
+	logo y banner. Token en header X-Client-Access-Token; solo responde si es válido.
 	"""
-	if not token or not str(token).strip():
+	token = _token_from_header()
+	if not token:
 		frappe.throw(frappe._("Token requerido."), frappe.ValidationError)
-
-	cal_name = frappe.db.get_value(
-		"Client Access Link",
-		{"token": str(token).strip(), "is_active": 1},
-		"name",
-	)
-	if not cal_name:
-		frappe.throw(frappe._("Enlace no encontrado o inactivo."), frappe.ValidationError)
-
-	cal = frappe.get_doc("Client Access Link", cal_name)
-
-	if cal.expires_at and frappe.utils.get_datetime(cal.expires_at) < now_datetime():
-		frappe.throw(frappe._("El enlace ha expirado."), frappe.ValidationError)
-
-	max_logins = frappe.utils.cint(cal.max_logins)
-	if max_logins and frappe.utils.cint(cal.used_count or 0) >= max_logins:
-		frappe.throw(frappe._("Se ha superado el límite de usos del enlace."), frappe.ValidationError)
-
-	process_instance_name = cal.process_instance
-	if not process_instance_name:
-		frappe.throw(frappe._("El enlace no tiene asignación asociada."), frappe.ValidationError)
-
-	pi = frappe.get_doc("Process Instance", process_instance_name)
-	client_info = _build_client_info(pi.client)
-	if not client_info:
-		frappe.throw(frappe._("El proceso no tiene cliente asignado."), frappe.ValidationError)
-
-	requirements = get_unified_requirements(process_instance_name)
-
-	# Registrar uso
-	frappe.db.set_value(
-		"Client Access Link",
-		cal_name,
-		{
-			"used_count": frappe.utils.cint(cal.used_count or 0) + 1,
-			"last_used_at": now_datetime(),
-		},
-	)
-	frappe.db.commit()
-
+	client_name = ClientAccessTokenService.get_censored_client_name(token)
 	return {
-		"assignment_name": pi.title or pi.name,
-		"client": client_info,
-		"requirements": requirements,
+		"client_name": client_name,
+		"company_name": _ONBOARDING_COMPANY_NAME,
+		"logo": _ONBOARDING_LOGO_URL,
+		"banner_img": _ONBOARDING_BANNER_URL,
 	}
